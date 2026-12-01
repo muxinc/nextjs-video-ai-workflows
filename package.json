@@ -20,7 +20,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^2.0.86",
     "@mux/ai": "0.3.1",
-    "@mux/mux-node": "^12.8.1",
+    "@mux/ts": "^16.4.0",
     "@remotion/cli": "4.0.390",
     "@remotion/google-fonts": "4.0.390",
     "@remotion/lambda": "4.0.390",

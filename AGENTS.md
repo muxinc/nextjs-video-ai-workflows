@@ -129,7 +129,7 @@ The ESLint rule `node/no-process-env` enforces this.
 
 The shared Mux client and helpers live in `app/lib/mux.ts`. This module:
 
-- Initializes a singleton `Mux` client from `@mux/mux-node`
+- Initializes a singleton `Mux` client from `@mux/ts`
 - Exports typed helpers for asset retrieval, playback ID extraction, and track lookups
 - Centralizes all credential access (uses validated `env` module)
 

@@ -246,9 +246,9 @@ Per `context/application-explained.md`, this demo uses three primitives exported
 
 ---
 
-## Mux Video API integration (`@mux/mux-node`)
+## Mux Video API integration (`@mux/ts`)
 
-In addition to `@mux/ai` workflows, this app will use the Mux Video API directly via `@mux/mux-node` to **retrieve**:
+In addition to `@mux/ai` workflows, this app will use the Mux Video API directly via `@mux/ts` to **retrieve**:
 
 - the underlying **assets** (for list + detail views)
 - **storyboards** (JSON metadata + VTT)
@@ -256,7 +256,7 @@ In addition to `@mux/ai` workflows, this app will use the Mux Video API directly
 
 All of these calls are **server-only** and will run from route handlers / server components (never from the client) because they require Mux credentials.
 
-Reference: the `@mux/mux-node` method surface in [`api.md`](https://github.com/muxinc/mux-node-sdk/blob/master/api.md) (notably `client.video.assets.*` and `client.video.playback.*`).
+Reference: the `@mux/ts` method surface in [`api.md`](https://github.com/muxinc/mux-ts/blob/main/api.md) (notably `client.video.assets.*` and `client.video.playback.*`).
 
 ### Env vars
 
@@ -274,7 +274,7 @@ Important constraints:
 
 The Mux client is initialized in `app/lib/mux.ts`. This module:
 
-- Creates a singleton `Mux` client from `@mux/mux-node` using credentials from the validated `env` module
+- Creates a singleton `Mux` client from `@mux/ts` using credentials from the validated `env` module
 - Exports typed helpers: `listAssets`, `getAsset`, `getPlaybackIdForAsset`, `getReadyAudioTracks`, `findAudioTrack`
 - Defines types: `MuxAsset`, `AssetTrack`, `PlaybackPolicy`, `PlaybackAsset`
 
@@ -330,7 +330,7 @@ We’ll keep Mux reads behind a small set of server-only entrypoints:
 - **Server actions** for privileged operations triggered by UI buttons (optional)
 - **Workflow steps** for background orchestration that needs additional Mux reads (e.g. fetch transcript before calling an AI model)
 
-The guiding rule: the UI should never talk directly to Mux with secret credentials; it should call our own routes/actions which use the `@mux/mux-node` client internally.
+The guiding rule: the UI should never talk directly to Mux with secret credentials; it should call our own routes/actions which use the `@mux/ts` client internally.
 
 ## Remotion: the external tool in Layer 3
 

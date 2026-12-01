@@ -1,5 +1,5 @@
 /* eslint-disable no-console, node/no-process-env */
-import Mux from "@mux/mux-node";
+import Mux from "@mux/ts";
 import dotenv from "dotenv";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
