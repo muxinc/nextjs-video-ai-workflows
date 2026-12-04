@@ -63,18 +63,18 @@ Per the [Vercel Workflow docs](https://useworkflow.dev/docs/getting-started/next
 // workflows/translate-captions.ts
 import { translateCaptions } from "@mux/ai/workflows";
 
-export async function translateCaptionsWorkflow(assetId: string, targetLang: string) {
+export async function translateCaptionsWorkflow(assetId: string, sourceTrackId: string, targetLang: string) {
   "use workflow";
 
-  const result = await doTranslation(assetId, targetLang);
+  const result = await doTranslation(assetId, sourceTrackId, targetLang);
   await persistTrackId(assetId, targetLang, result.trackId);
 
   return result;
 }
 
-async function doTranslation(assetId: string, targetLang: string) {
+async function doTranslation(assetId: string, sourceTrackId: string, targetLang: string) {
   "use step";
-  return await translateCaptions(assetId, "en", targetLang, {
+  return await translateCaptions(assetId, sourceTrackId, targetLang, {
     uploadToMux: true,
   });
 }
@@ -147,10 +147,10 @@ import { translateAudio, translateCaptions } from "@mux/ai/workflows";
 export async function createClipWorkflow(input: ClipInput) {
   "use workflow";
 
-  const { assetId, startTime, endTime, targetLangs, preset } = input;
+  const { assetId, sourceTrackId, startTime, endTime, targetLangs, preset } = input;
 
   // Orchestrate the steps
-  const captionResults = await translateAllCaptions(assetId, targetLangs);
+  const captionResults = await translateAllCaptions(assetId, sourceTrackId, targetLangs);
   const audioResults = await dubAllAudio(assetId, targetLangs);
   const { videoBuffer, posterBuffer } = await renderClipStep(assetId, startTime, endTime, preset, captionResults, audioResults);
   const { videoUrl, posterUrl } = await uploadArtifacts(videoBuffer, posterBuffer);
@@ -160,10 +160,10 @@ export async function createClipWorkflow(input: ClipInput) {
 }
 
 // Step 1: Translate captions for each target language
-async function translateAllCaptions(assetId: string, targetLangs: string[]) {
+async function translateAllCaptions(assetId: string, sourceTrackId: string, targetLangs: string[]) {
   "use step";
   return await Promise.all(
-    targetLangs.map(lang => translateCaptions(assetId, "en", lang, { uploadToMux: true }))
+    targetLangs.map(lang => translateCaptions(assetId, sourceTrackId, lang, { uploadToMux: true }))
   );
 }
 

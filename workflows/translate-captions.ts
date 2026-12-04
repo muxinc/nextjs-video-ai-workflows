@@ -1,6 +1,7 @@
 import { getWritable } from "workflow";
 import { start } from "workflow/api";
 
+import { findTextTrack, getAsset } from "@/app/lib/mux";
 import type { CaptionStepId } from "@/app/media/[slug]/localization/constants";
 import { translateCaptions } from "@mux/ai/workflows";
 
@@ -33,10 +34,10 @@ export async function translateCaptionsWorkflow(
   const progress = getWritable<CaptionProgressEvent>({ namespace: "progress" });
 
   try {
-    await prepareTranslation(progress, assetId, sourceLang, targetLang);
+    const sourceTrackId = await prepareTranslation(progress, assetId, sourceLang, targetLang);
     completedSteps.push("prepare");
 
-    const result = await doTranslateCaptions(progress, assetId, sourceLang, targetLang);
+    const result = await doTranslateCaptions(progress, assetId, sourceTrackId, targetLang);
     completedSteps.push("translate");
 
     await confirmUpload(progress, result);
@@ -71,27 +72,32 @@ async function prepareTranslation(
   assetId: string,
   sourceLang: string,
   targetLang: string,
-): Promise<void> {
+): Promise<string> {
   "use step";
   await writeToStream(progress, { type: "current", step: "prepare" });
   if (!assetId || !sourceLang || !targetLang) {
     throw new Error("Missing required parameters for caption translation");
   }
+  const sourceTrack = findTextTrack(await getAsset(assetId), sourceLang);
+  if (!sourceTrack?.id) {
+    throw new Error(`No ready "${sourceLang}" caption track to translate from`);
+  }
   await sleepMs(500);
   await writeToStream(progress, { type: "completed", step: "prepare" });
+  return sourceTrack.id;
 }
 
 async function doTranslateCaptions(
   progress: WritableStream<CaptionProgressEvent>,
   assetId: string,
-  sourceLang: string,
+  sourceTrackId: string,
   targetLang: string,
 ): Promise<TranslateCaptionsResult> {
   "use step";
   await writeToStream(progress, { type: "current", step: "translate" });
   const run = await start(translateCaptions, [
     assetId,
-    sourceLang,
+    sourceTrackId,
     targetLang,
     {
       uploadToMux: true,
