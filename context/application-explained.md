@@ -82,8 +82,8 @@ This demo uses three workflow primitives exported by `@mux/ai/workflows`:
 - **`getSummaryAndTags(assetId, options)`** — Summarization
   - Inputs: storyboard frames/thumbnails + (optionally) transcript/text track
   - Outputs: `title`, `description`, `tags`, `storyboardUrl`, optional token usage
-- **`translateCaptions(assetId, from, to, options)`** — Caption translation
-  - Inputs: existing text track VTT
+- **`translateCaptions(assetId, sourceTrackId, to, options)`** — Caption translation
+  - Inputs: an existing text track (by ID) and its VTT
   - Outputs: translated VTT, optional upload to S3 + attach as new Mux text track
 - **`translateAudio(assetId, toLanguageCode, options)`** — Audio dubbing
   - Inputs: audio-only static rendition (`audio.m4a`) of the asset
