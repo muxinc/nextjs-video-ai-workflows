@@ -1,4 +1,4 @@
-import Mux from "@mux/mux-node";
+import Mux from "@mux/ts";
 
 import { env } from "./env";
 
@@ -6,7 +6,7 @@ import { env } from "./env";
 // Types
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Result of calling mux-node's asset retrieval helper. */
+/** Result of calling the SDK's asset retrieval helper. */
 export type MuxAsset = Awaited<ReturnType<Mux["video"]["assets"]["retrieve"]>>;
 
 /** Single track extracted from a Mux asset. */

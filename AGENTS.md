@@ -129,7 +129,7 @@ The ESLint rule `node/no-process-env` enforces this.
 
 The shared Mux client and helpers live in `app/lib/mux.ts`. This module:
 
-- Initializes a singleton `Mux` client from `@mux/mux-node`
+- Initializes a singleton `Mux` client from `@mux/ts`
 - Exports typed helpers for asset retrieval, playback ID extraction, and track lookups
 - Centralizes all credential access (uses validated `env` module)
 
@@ -201,16 +201,16 @@ Key points:
 Wrap one `@mux/ai` function in a workflow for retries, progress tracking, and resumable execution:
 
 ```typescript
-export async function translateCaptionsWorkflow(assetId: string, targetLang: string) {
+export async function translateCaptionsWorkflow(assetId: string, sourceTrackId: string, targetLang: string) {
   "use workflow";
-  const result = await doTranslation(assetId, targetLang);
+  const result = await doTranslation(assetId, sourceTrackId, targetLang);
   await persistTrackId(assetId, targetLang, result.trackId);
   return result;
 }
 
-async function doTranslation(assetId: string, targetLang: string) {
+async function doTranslation(assetId: string, sourceTrackId: string, targetLang: string) {
   "use step";
-  return await translateCaptions(assetId, "en", targetLang, { uploadToMux: true });
+  return await translateCaptions(assetId, sourceTrackId, targetLang, { uploadToMux: true });
 }
 ```
 

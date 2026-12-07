@@ -78,7 +78,7 @@ export async function searchVideoChunks(
 
   // Generate embedding for the search query
   const { embedding } = await embed({
-    model: openai.textEmbeddingModel("text-embedding-3-small"),
+    model: openai.embeddingModel("text-embedding-3-small"),
     value: query,
   });
 
@@ -147,7 +147,7 @@ export async function searchChunksWithinVideo(
 
   // Generate embedding for the search query
   const { embedding } = await embed({
-    model: openai.textEmbeddingModel("text-embedding-3-small"),
+    model: openai.embeddingModel("text-embedding-3-small"),
     value: query,
   });
 
